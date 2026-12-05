@@ -1,0 +1,246 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.marca-icono {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--surface-subtle);
+}
+
+.nav-link.activo {
+  background-color: var(--text);
+  color: #ffffff;
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.buscador {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 170px;
+  max-width: 440px;
+}
+
+.buscador-icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.buscador-input {
+  width: 100%;
+  padding: 9px 34px 9px 38px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.buscador-input:focus {
+  background-color: var(--surface);
+  border-color: #d6d6d6;
+}
+
+.buscador-limpiar {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: #dcdcdc;
+  color: var(--text);
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.nav-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-nav:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.btn-nav:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.btn-nav-activo {
+  background-color: #eaf7ee;
+  border-color: #b7e4c7;
+  color: #1b6b3a;
+}
+
+.btn-nav-acento {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-nav-acento:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-icono {
+  width: 16px;
+  height: 16px;
+}
+
+.aviso-push {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background-color: #f4f6f8;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.aviso-exito {
+  background-color: #eaf7ee;
+  color: #1b6b3a;
+}
+
+.aviso-error {
+  background-color: #fdf0f1;
+  color: #9e1c2b;
+}
+
+.aviso-cerrar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+@media (max-width: 760px) {
+  .navbar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .marca-texto {
+    display: none;
+  }
+
+  .buscador {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .nav-acciones {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .btn-nav {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.82rem;
+  }
+}

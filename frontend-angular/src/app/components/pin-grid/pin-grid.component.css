@@ -1,0 +1,145 @@
+.masonry-grid {
+  display: block;
+  column-count: 5;
+  column-gap: 18px;
+}
+
+.pin-card {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 18px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.pin-imagen-link {
+  display: block;
+  overflow: hidden;
+  background-color: #efefef;
+}
+
+.pin-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.pin-imagen-link:hover .pin-imagen {
+  transform: scale(1.02);
+}
+
+.pin-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.pin-autor {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-favorito {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-favorito:hover {
+  background-color: #e4e4e4;
+}
+
+.btn-favorito.guardado {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-favorito.guardado:hover {
+  background-color: var(--accent-hover);
+}
+
+.icono-corazon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.btn-favorito.guardado .icono-corazon {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (max-width: 1199px) {
+  .masonry-grid {
+    column-count: 4;
+    column-gap: 16px;
+  }
+
+  .pin-card {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 899px) {
+  .masonry-grid {
+    column-count: 3;
+    column-gap: 14px;
+  }
+
+  .pin-card {
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 599px) {
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .pin-card {
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+
+  .pin-footer {
+    padding: 8px 10px;
+  }
+
+  .btn-favorito {
+    padding: 5px 9px;
+    font-size: 0.74rem;
+  }
+}

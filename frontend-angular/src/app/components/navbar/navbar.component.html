@@ -1,0 +1,107 @@
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="marca" routerLink="/" aria-label="Inicio">
+      <span class="marca-icono" aria-hidden="true">P</span>
+      <span class="marca-texto">PinPicsum</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Explorar
+      </a>
+      <a class="nav-link" routerLink="/mis-pines" routerLinkActive="activo">
+        <span>Mis pines</span>
+        @if (favoritosService.favoritos().length > 0) {
+          <span class="contador">{{ favoritosService.favoritos().length }}</span>
+        }
+      </a>
+    </nav>
+
+    <div class="buscador">
+      <svg class="buscador-icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.79l5 5 1.49-1.49-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+          fill="currentColor"
+        />
+      </svg>
+      <input
+        type="text"
+        class="buscador-input"
+        placeholder="Buscar por autor..."
+        aria-label="Filtrar pines por nombre de autor"
+        [value]="busquedaService.termino()"
+        (input)="onBuscar($event)"
+      />
+      @if (busquedaService.termino()) {
+        <button
+          type="button"
+          class="buscador-limpiar"
+          aria-label="Limpiar búsqueda"
+          (click)="limpiarBusqueda()"
+        >
+          ✕
+        </button>
+      }
+    </div>
+
+    <div class="nav-acciones">
+      <button
+        type="button"
+        class="btn-nav"
+        [class.btn-nav-activo]="notificacionesService.suscrito()"
+        [disabled]="notificacionesService.cargando() || notificacionesService.suscrito()"
+        (click)="activarNotificaciones()"
+      >
+        <svg class="btn-icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>
+          @if (notificacionesService.cargando()) {
+            Activando...
+          } @else if (notificacionesService.suscrito()) {
+            Notificaciones activas
+          } @else {
+            Activar notificaciones
+          }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-nav btn-nav-acento"
+        [disabled]="notificacionesService.enviando()"
+        (click)="enviarPinDelDia()"
+      >
+        {{ notificacionesService.enviando() ? 'Enviando...' : 'Enviar Pin del día' }}
+      </button>
+    </div>
+  </div>
+
+  @if (notificacionesService.mensaje(); as msg) {
+    <div
+      class="aviso-push"
+      [class.aviso-exito]="notificacionesService.tipoMensaje() === 'exito'"
+      [class.aviso-error]="notificacionesService.tipoMensaje() === 'error'"
+      role="status"
+      aria-live="polite"
+    >
+      <span>{{ msg }}</span>
+      <button
+        type="button"
+        class="aviso-cerrar"
+        aria-label="Cerrar aviso"
+        (click)="notificacionesService.limpiarMensaje()"
+      >
+        ✕
+      </button>
+    </div>
+  }
+</header>

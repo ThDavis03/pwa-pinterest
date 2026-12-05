@@ -1,0 +1,86 @@
+<section class="detalle-vista">
+  <div class="barra-superior">
+    <button type="button" class="btn btn-secundario" (click)="volver()">
+      <svg class="icono-volver" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+          fill="currentColor"
+        />
+      </svg>
+      <span>Volver</span>
+    </button>
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-carga" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Cargando detalle del pin...</span>
+    </div>
+  } @else if (error()) {
+    <div class="estado-caja" role="alert">
+      <h2>No se pudo cargar el pin</h2>
+      <p>{{ error() }}</p>
+      <div class="acciones-error">
+        <button type="button" class="btn btn-primario" (click)="reintentar()">Reintentar</button>
+        <button type="button" class="btn btn-secundario" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  } @else if (pin(); as p) {
+    <article class="detalle-tarjeta">
+      <div class="detalle-media">
+        <img
+          class="detalle-imagen"
+          [src]="picsumService.obtenerUrlImagen(p, 1000)"
+          [alt]="'Fotografía de ' + p.author"
+          width="1000"
+          [attr.height]="picsumService.obtenerAltoProporcional(p, 1000)"
+          crossorigin="anonymous"
+        />
+      </div>
+
+      <div class="detalle-info">
+        <div class="detalle-cabecera">
+          <span class="etiqueta-id">Pin #{{ p.id }}</span>
+          <button
+            type="button"
+            class="btn"
+            [class.btn-primario]="!favoritosService.esFavorito(p.id)"
+            [class.btn-secundario]="favoritosService.esFavorito(p.id)"
+            [attr.aria-pressed]="favoritosService.esFavorito(p.id)"
+            (click)="alternarFavorito(p)"
+          >
+            {{
+              favoritosService.esFavorito(p.id)
+                ? 'Quitar de Mis pines'
+                : 'Guardar en Mis pines'
+            }}
+          </button>
+        </div>
+
+        <h1 class="detalle-autor">{{ p.author }}</h1>
+
+        <dl class="detalle-metadatos">
+          <div class="meta-fila">
+            <dt>Dimensiones originales</dt>
+            <dd>{{ p.width }} × {{ p.height }} px</dd>
+          </div>
+          <div class="meta-fila">
+            <dt>Autor</dt>
+            <dd>{{ p.author }}</dd>
+          </div>
+        </dl>
+
+        <div class="detalle-acciones">
+          <a
+            class="btn btn-primario enlace-externo"
+            [href]="p.download_url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver imagen original
+          </a>
+        </div>
+      </div>
+    </article>
+  }
+</section>

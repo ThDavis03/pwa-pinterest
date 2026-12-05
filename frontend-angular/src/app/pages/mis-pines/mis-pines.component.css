@@ -1,0 +1,22 @@
+.mis-pines-vista {
+  width: 100%;
+}
+
+.vista-cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vista-cabecera h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.total-pines {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}

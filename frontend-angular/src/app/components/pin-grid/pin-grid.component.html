@@ -1,0 +1,45 @@
+<section class="masonry-grid" aria-label="Galería de pines">
+  @for (pin of pins(); track pin.id) {
+    <article class="pin-card">
+      <a
+        class="pin-imagen-link"
+        [routerLink]="['/pin', pin.id]"
+        [attr.aria-label]="'Ver detalle del pin de ' + pin.author"
+      >
+        <img
+          class="pin-imagen"
+          [src]="picsumService.obtenerUrlImagen(pin, 400)"
+          [alt]="'Fotografía de ' + pin.author"
+          width="400"
+          [attr.height]="picsumService.obtenerAltoProporcional(pin, 400)"
+          crossorigin="anonymous"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+
+      <div class="pin-footer">
+        <span class="pin-autor" [title]="pin.author">{{ pin.author }}</span>
+        <button
+          type="button"
+          class="btn-favorito"
+          [class.guardado]="favoritosService.esFavorito(pin.id)"
+          [attr.aria-pressed]="favoritosService.esFavorito(pin.id)"
+          [attr.aria-label]="
+            favoritosService.esFavorito(pin.id)
+              ? 'Quitar de Mis pines'
+              : 'Guardar en Mis pines'
+          "
+          (click)="alternarFavorito(pin)"
+        >
+          <svg class="icono-corazon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            />
+          </svg>
+          <span>{{ favoritosService.esFavorito(pin.id) ? 'Guardado' : 'Guardar' }}</span>
+        </button>
+      </div>
+    </article>
+  }
+</section>

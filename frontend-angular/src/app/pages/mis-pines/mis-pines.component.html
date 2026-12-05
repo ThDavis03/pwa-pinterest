@@ -1,0 +1,37 @@
+<section class="mis-pines-vista">
+  <header class="vista-cabecera">
+    <h1>Mis pines</h1>
+    <span class="total-pines">
+      {{ favoritosService.favoritos().length }}
+      {{ favoritosService.favoritos().length === 1 ? 'guardado' : 'guardados' }}
+    </span>
+  </header>
+
+  @if (favoritosService.favoritos().length === 0) {
+    <div class="estado-caja">
+      <h2>Aún no tienes pines guardados</h2>
+      <p>
+        Explora la galería principal y pulsa «Guardar» en las imágenes que quieras conservar aquí.
+      </p>
+      <a class="btn btn-primario" routerLink="/">Explorar pines</a>
+    </div>
+  } @else if (pinesFiltrados().length === 0) {
+    <div class="estado-caja">
+      <h2>Sin coincidencias</h2>
+      <p>
+        Ninguno de tus pines guardados coincide con el autor "{{
+          busquedaService.termino().trim()
+        }}".
+      </p>
+      <button
+        type="button"
+        class="btn btn-secundario"
+        (click)="busquedaService.limpiar()"
+      >
+        Limpiar búsqueda
+      </button>
+    </div>
+  } @else {
+    <app-pin-grid [pins]="pinesFiltrados()" />
+  }
+</section>

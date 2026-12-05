@@ -1,0 +1,59 @@
+<section class="explorar-vista">
+  @if (cargandoInicial() && pines().length === 0) {
+    <div class="estado-carga" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Cargando pines...</span>
+    </div>
+  } @else if (error() && pines().length === 0) {
+    <div class="estado-caja" role="alert">
+      <h2>Error al cargar</h2>
+      <p>{{ error() }}</p>
+      <button type="button" class="btn btn-primario" (click)="reintentar()">Reintentar</button>
+    </div>
+  } @else {
+    @if (pinesFiltrados().length > 0) {
+      <app-pin-grid [pins]="pinesFiltrados()" />
+    } @else {
+      <div class="estado-caja">
+        <h2>Sin resultados</h2>
+        <p>
+          No se encontraron pines del autor "{{ busquedaService.termino().trim() }}" en los
+          resultados cargados.
+        </p>
+        <button
+          type="button"
+          class="btn btn-secundario"
+          (click)="busquedaService.limpiar()"
+        >
+          Limpiar filtro
+        </button>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="error-paginacion" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="btn btn-primario" (click)="reintentar()">Reintentar</button>
+      </div>
+    }
+
+    @if (hayMas() && !cargandoInicial()) {
+      <footer class="paginacion">
+        <span class="pagina-indicador">Página {{ paginaActual() }}</span>
+        <button
+          type="button"
+          class="btn btn-secundario"
+          [disabled]="cargandoMas()"
+          (click)="cargarMas()"
+        >
+          @if (cargandoMas()) {
+            <span class="spinner spinner-sm" aria-hidden="true"></span>
+            <span>Cargando...</span>
+          } @else {
+            <span>Cargar más</span>
+          }
+        </button>
+      </footer>
+    }
+  }
+</section>
